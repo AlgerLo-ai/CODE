@@ -1,0 +1,40 @@
+<h1>我的學習測試</h1>
+<input id="score" placeholder="Score" />
+<button onclick="add()">Enter</button>
+<ul id="list"></ul>
+<script>
+function add() {
+  const input = document.getElementById("score").value.trim();
+  const score = Number(input);
+  
+  if (input === "" || isNaN(score)) {
+    alert("請輸入數字");
+    return;
+  }
+  if (score > 100 || score < 0) {
+    alert("請填入0-100之間的數字");
+    return;
+  }
+  
+  let grade;
+  let color = "black";
+
+  if (score >= 90) {
+    grade = "甲";
+    color = "blue";
+  } else if (score >= 80) {
+    grade = "乙上";  
+  } else if (score >= 60) {
+    grade = "乙";
+  } else {
+    grade = "不及格";
+    color = "red";
+  }
+
+  const li = document.createElement("li");
+  li.textContent = score + " 分：" + grade;
+  li.style.color = color;
+  document.getElementById("list").appendChild(li);
+  document.getElementById("score").value = "";
+}
+</script>
